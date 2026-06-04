@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Customer Health Analytics Platform
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ===================================== -->
+    <!-- NAVBAR -->
+    <!-- ===================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            HealthScore AI
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#overview">
+                    Overview
+                </a>
+            </li>
+
+            <li>
+                <a href="#analytics">
+                    Analytics
+                </a>
+            </li>
+
+            <li>
+                <a href="#customers">
+                    Customers
+                </a>
+            </li>
+
+            <li>
+                <a href="#insights">
+                    Insights
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- ===================================== -->
+    <!-- HERO -->
+    <!-- ===================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                Customer Success Analytics
+            </span>
+
+            <h1>
+
+                Predict Customer Retention
+                Before It Becomes
+                A Revenue Problem
+
+            </h1>
+
+            <p>
+
+                Monitor customer engagement,
+                analyze purchasing behaviour,
+                identify churn risk,
+                and optimize retention strategies
+                using an intelligent customer
+                health scoring framework.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <button>
+                    Explore Dashboard
+                </button>
+
+                <button class="secondary">
+
+                    Learn More
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- KPI SECTION -->
+    <!-- ===================================== -->
+
+    <section id="overview"
+             class="kpi-section">
+
+        <h2>
+
+            Executive Overview
+
+        </h2>
+
+        <div class="kpi-grid">
+
+            <div class="kpi-card">
+
+                <h3>
+                    Total Customers
+                </h3>
+
+                <p id="totalCustomers">
+                    0
+                </p>
+
+            </div>
+
+            <div class="kpi-card">
+
+                <h3>
+                    Average Health Score
+                </h3>
+
+                <p id="avgScore">
+                    0
+                </p>
+
+            </div>
+
+            <div class="kpi-card">
+
+                <h3>
+                    Monthly Revenue
+                </h3>
+
+                <p id="monthlyRevenue">
+                    ₹0
+                </p>
+
+            </div>
+
+            <div class="kpi-card">
+
+                <h3>
+                    Retention Rate
+                </h3>
+
+                <p id="retentionRate">
+                    0%
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- CUSTOMER HEALTH -->
+    <!-- ===================================== -->
+
+    <section class="health-summary">
+
+        <h2>
+
+            Customer Health Overview
+
+        </h2>
+
+        <p>
+
+            Health scores are calculated using
+            purchase frequency,
+            revenue contribution,
+            recency,
+            and customer satisfaction metrics.
+
+        </p>
+
+        <div class="summary-cards">
+
+            <div class="summary healthy">
+
+                <h3>
+                    Healthy Customers
+                </h3>
+
+                <span id="healthyCount">
+                    0
+                </span>
+
+            </div>
+
+            <div class="summary neutral">
+
+                <h3>
+                    Neutral Customers
+                </h3>
+
+                <span id="neutralCount">
+                    0
+                </span>
+
+            </div>
+
+            <div class="summary risk">
+
+                <h3>
+                    At-Risk Customers
+                </h3>
+
+                <span id="riskCount">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- CHARTS -->
+    <!-- ===================================== -->
+
+    <section id="analytics"
+             class="analytics">
+
+        <h2>
+
+            Customer Analytics
+
+        </h2>
+
+        <div class="chart-grid">
+
+            <div class="chart-card">
+
+                <h3>
+
+                    Customer Health Distribution
+
+                </h3>
+
+                <canvas id="healthChart">
+
+                </canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <h3>
+
+                    Revenue By Customer
+
+                </h3>
+
+                <canvas id="revenueChart">
+
+                </canvas>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SEGMENTS -->
+    <!-- ===================================== -->
+
+    <section class="segments">
+
+        <h2>
+
+            Customer Segments
+
+        </h2>
+
+        <div class="segment-grid">
+
+            <div class="segment">
+
+                <h3>
+
+                    Premium Customers
+
+                </h3>
+
+                <p>
+
+                    High revenue,
+                    high engagement,
+                    excellent retention.
+
+                </p>
+
+            </div>
+
+            <div class="segment">
+
+                <h3>
+
+                    Growth Customers
+
+                </h3>
+
+                <p>
+
+                    Growing engagement
+                    and repeat purchases.
+
+                </p>
+
+            </div>
+
+            <div class="segment">
+
+                <h3>
+
+                    Churn Risk
+
+                </h3>
+
+                <p>
+
+                    Declining activity
+                    and low recent engagement.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- FILTERS -->
+    <!-- ===================================== -->
+
+    <section class="filters">
+
+        <h2>
+
+            Customer Search
+
+        </h2>
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Search customers..."
+        >
+
+        <select id="statusFilter">
+
+            <option value="All">
+                All Customers
+            </option>
+
+            <option value="Healthy">
+                Healthy
+            </option>
+
+            <option value="Neutral">
+                Neutral
+            </option>
+
+            <option value="At Risk">
+                At Risk
+            </option>
+
+        </select>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- CUSTOMER TABLE -->
+    <!-- ===================================== -->
+
+    <section id="customers"
+             class="customer-table-section">
+
+        <h2>
+
+            Customer Database
+
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Orders</th>
+
+                    <th>Revenue</th>
+
+                    <th>Last Purchase</th>
+
+                    <th>Health Score</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="customerTable">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TOP CUSTOMERS -->
+    <!-- ===================================== -->
+
+    <section class="top-customers">
+
+        <h2>
+
+            Top Performing Customers
+
+        </h2>
+
+        <div id="topCustomerContainer">
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- AT RISK -->
+    <!-- ===================================== -->
+
+    <section class="risk-customers">
+
+        <h2>
+
+            Customers Requiring Attention
+
+        </h2>
+
+        <div id="riskCustomerContainer">
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- INSIGHTS -->
+    <!-- ===================================== -->
+
+    <section id="insights"
+             class="insights">
+
+        <h2>
+
+            Business Insights
+
+        </h2>
+
+        <div id="insightBox">
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- METHODOLOGY -->
+    <!-- ===================================== -->
+
+    <section class="methodology">
+
+        <h2>
+
+            Health Score Methodology
+
+        </h2>
+
+        <div class="method-grid">
+
+            <div>
+
+                <h3>
+
+                    Purchase Frequency
+
+                </h3>
+
+                <p>
+
+                    Measures customer engagement
+                    through repeat transactions.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    Revenue Contribution
+
+                </h3>
+
+                <p>
+
+                    Measures spending behaviour.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    Recency
+
+                </h3>
+
+                <p>
+
+                    Evaluates how recently
+                    a customer interacted.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    Satisfaction
+
+                </h3>
+
+                <p>
+
+                    Customer feedback score.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- RECOMMENDATIONS -->
+    <!-- ===================================== -->
+
+    <section class="recommendations">
+
+        <h2>
+
+            Strategic Recommendations
+
+        </h2>
+
+        <ul>
+
+            <li>
+                Launch retention campaigns for at-risk customers.
+            </li>
+
+            <li>
+                Upsell premium customers.
+            </li>
+
+            <li>
+                Improve post-purchase engagement.
+            </li>
+
+            <li>
+                Reduce customer inactivity periods.
+            </li>
+
+        </ul>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================== -->
+
+    <footer>
+
+        <h3>
+
+            Customer Health Analytics Platform
+
+        </h3>
+
+        <p>
+
+            Portfolio Project —
+            Data Analytics,
+            Customer Success,
+            Business Intelligence
+
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
